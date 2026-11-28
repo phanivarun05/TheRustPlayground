@@ -1,7 +1,7 @@
 *.exe
 *.pdb
 
-rust_concurrency/target/
+*/target/
 
 **/*rs.bk
 
