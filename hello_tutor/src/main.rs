@@ -1,14 +1,11 @@
-fn square(n: i32) -> i32 {
-    return n * n;
-}
-
 fn main() {
-    let base = 20;
-    let mut total: i32 = 0;
+    let v = vec![100u8, 150, 200];
 
-    for i in 1..=5 {
-        total += square(i) + base;
+    for i in &v {
+        match i.checked_add(100) {
+            Some(r) => println!("Sum is {}", r),
+            None => println!("Overflow!"),
+        }
     }
-
-    println!("The Total is {}", total);
+    println!("{}", v.len());
 }
