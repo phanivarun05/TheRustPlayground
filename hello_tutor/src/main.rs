@@ -1,11 +1,17 @@
 fn main() {
-    let v = vec![100u8, 150, 200];
+    let (max_temp, max_idx) = largest([22, 31, 18, 27, 35]);
+    println!("The max temperature is {} at index {}", max_temp, max_idx);
+}
 
-    for i in &v {
-        match i.checked_add(100) {
-            Some(r) => println!("Sum is {}", r),
-            None => println!("Overflow!"),
+fn largest(arr: [i32; 5]) -> (i32, usize) {
+    let mut max = arr[0];
+    let mut max_idx = 0;
+
+    for (idx, &t) in arr.iter().enumerate() {
+        if t > max {
+            max = t;
+            max_idx = idx;
         }
     }
-    println!("{}", v.len());
+    (max, max_idx)
 }
